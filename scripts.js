@@ -11,7 +11,7 @@ const amount = document.querySelector("#amount");
 const currency = document.querySelector("#currency");
 const footer = document.querySelector("main footer");
 const description = document.querySelector("#description");
-
+const calc = document.querySelector("#result")
 // Manipulando o unput amount para receber apenas números 
 amount.addEventListener("input", ()=>{
 
@@ -49,6 +49,15 @@ function convertCurrency(amount, price, symbol){
         //Mudamos a mensagem da Spam description
         description.textContent = `${symbol} 1 = ${formatCurrencyBRL(price)}`;
 
+
+        let total =(amount * price); 
+        total = formatCurrencyBRL(total).replace("R$","");
+
+        
+
+        //Exibir o resultado total 
+        calc.textContent = `${total} Reais `;
+
         //Estamos adicionando uma class dentro do footer
         footer.classList.add("show-result");
     } catch (error) {
@@ -67,3 +76,4 @@ function formatCurrencyBRL(value){
     })
 
 }
+
